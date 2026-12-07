@@ -166,7 +166,7 @@ export class SystemProvider implements vscode.TreeDataProvider<SystemItem> {
         'system-setup-ok'
       );
       item.tooltip = new vscode.MarkdownString(
-        '**AIDLC is installed.**\n\nThe framework (skills, tools, hooks, agents) is present in this workspace.\n\n`/aidlc` is available in Kiro chat.\n\n*Click to reinstall.*'
+        '**AIDLC is installed.**\n\nThe framework (skills, tools, hooks, agents) is present in this workspace.\n\n`/aidlc` is available in your assistant chat (Copilot or Kiro).\n\n*Click to reinstall.*'
       );
       item.command = { command: 'amadeus-aidlc.setup', title: 'Reinstall AIDLC' };
       return item;
