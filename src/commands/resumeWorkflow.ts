@@ -1,5 +1,6 @@
 import * as vscode from 'vscode';
 import { StateManager } from '../services/stateManager';
+import { StartWorkflowCommand } from './startWorkflow';
 
 export class ResumeWorkflowCommand {
   constructor(
@@ -64,9 +65,7 @@ export class ResumeWorkflowCommand {
         `Resuming: ${phaseName} > ${currentStage?.name ?? state.currentStageId} (${state.stagesCompleted}/${state.stagesTotal})`
       );
 
-      vscode.window.showInformationMessage(
-        `Resumed AIDLC: ${phaseName} > ${currentStage?.name ?? 'Unknown'} (${state.stagesCompleted}/${state.stagesTotal} complete)`
-      );
+      await new StartWorkflowCommand(this.stateManager, this.outputChannel).continueWorkflow();
 
       // Refresh views
       vscode.commands.executeCommand('amadeus-aidlc.refreshViews');

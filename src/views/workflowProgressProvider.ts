@@ -56,7 +56,7 @@ export class WorkflowProgressProvider implements vscode.TreeDataProvider<Progres
       const hint = new ProgressItem(
         'Scope not decided yet',
         vscode.TreeItemCollapsibleState.None,
-        'Continue in Kiro chat to plan the workflow',
+        'Click to continue the workflow and plan it',
         new vscode.ThemeIcon('question', new vscode.ThemeColor('charts.yellow')),
         'progress-unplanned'
       );
@@ -147,9 +147,9 @@ export class WorkflowProgressProvider implements vscode.TreeDataProvider<Progres
     } else if (currentStage?.status === 'active') {
       // Stage is running — tell user to use chat with copy action
       const hint = new ProgressItem(
-        'Continue in Kiro chat',
+        'Continue workflow',
         vscode.TreeItemCollapsibleState.None,
-        'Click to copy: /aidlc',
+        'Click to continue with your provider',
         new vscode.ThemeIcon('comment-discussion', new vscode.ThemeColor('charts.blue')),
         'progress-hint-chat'
       );
@@ -163,7 +163,7 @@ export class WorkflowProgressProvider implements vscode.TreeDataProvider<Progres
       const hint = new ProgressItem(
         'Stage needs rework',
         vscode.TreeItemCollapsibleState.None,
-        'Click to copy: /aidlc',
+        'Click to continue with your provider',
         new vscode.ThemeIcon('edit', new vscode.ThemeColor('charts.orange')),
         'progress-hint-revision'
       );

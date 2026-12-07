@@ -139,7 +139,8 @@ export class DocsPanel {
     <li>Click <strong>"Start New Workflow"</strong> in the Workflow Progress panel</li>
     <li>Describe what you want to build</li>
     <li>Optionally pick a scope (or let AIDLC auto-detect)</li>
-    <li>The command is copied to your clipboard — paste it in Kiro chat</li>
+    <li>If GitHub Copilot CLI or Kiro CLI is installed, choose the editor chat or a CLI; a chosen CLI opens in a terminal with the command already sent</li>
+    <li>Otherwise the command is copied to your clipboard — paste it in your assistant chat</li>
     <li>The framework takes over from there</li>
   </ol>
 
@@ -285,7 +286,7 @@ export class DocsPanel {
     <li>All artifacts are stored in the intent's record directory</li>
   </ol>
 
-  <h3>Key Commands in Kiro Chat</h3>
+  <h3>Key Commands in Workflow Chat</h3>
   <table>
     <tr><th>Command</th><th>What it does</th></tr>
     <tr><td><code>/aidlc Build a REST API</code></td><td>Start with auto-detect scope</td></tr>

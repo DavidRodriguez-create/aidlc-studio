@@ -7,8 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Run workflows in GitHub Copilot CLI or Kiro CLI: when `copilot` or
+  `kiro-cli` is on `PATH`, **Start New Workflow**, **Resume Workflow**, and
+  **Continue** ask whether to use the editor chat or an installed CLI. A chosen
+  CLI opens in an integrated terminal with the `/aidlc` command as its first
+  message. Without either CLI, the clipboard/editor-chat flow is unchanged.
+
 ### Changed
 
+- Setup, views, and quick commands refer to "your assistant chat" instead of
+  Kiro chat only.
 - Open-source readiness: rewrote `README.md`, added `CODE_OF_CONDUCT.md`,
   `CHANGELOG.md`, issue/PR templates, and removed internal-only files.
 

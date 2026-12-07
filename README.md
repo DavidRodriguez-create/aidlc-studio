@@ -53,7 +53,27 @@ Then press `F5` to launch the Extension Development Host.
 2. In the **System** panel, click **Setup**
 3. Choose a variant (AWS open source is the default)
 4. The extension installs the framework and runs `/aidlc --doctor`
-5. Type `/aidlc` in Kiro chat to start a workflow
+5. Type `/aidlc` in your assistant chat to start a workflow
+
+### Running workflows in Copilot CLI or Kiro CLI
+
+**Start New Workflow**, **Resume Workflow**, and **Continue** can run the
+workflow in a terminal CLI instead of the editor chat:
+
+- Studio looks for `copilot` (GitHub Copilot CLI) and `kiro-cli` (Kiro CLI) on
+  your `PATH`. On Windows only `.exe`/`.com` executables are detected.
+- If at least one is installed, Studio asks where to run the workflow:
+  **Editor chat** (the usual flow: the command is copied for you to paste) or
+  one of the installed CLIs.
+- A chosen CLI opens in an integrated terminal in the workspace folder with the
+  `/aidlc` command as its first message (`copilot -i "<command>"` or
+  `kiro-cli chat "<command>"`). The command is passed as a process argument,
+  never typed into a shell. Stage approvals are never submitted automatically.
+- If neither CLI is installed, nothing changes: the command is copied and the
+  editor chat opens.
+
+Each CLI uses its own sign-in; Studio does not handle credentials. Set up
+AI-DLC in the project for the harness that matches the CLI you use.
 
 ## Sidebar views
 

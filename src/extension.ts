@@ -239,7 +239,7 @@ function activateInternal(context: vscode.ExtensionContext): void {
           await vscode.env.clipboard.writeText(chatCmd);
 
           vscode.window.showInformationMessage(
-            `Switched to "${intent.label}". Copied "${chatCmd}" to clipboard — paste in Kiro chat to sync the chat session.`,
+            `Switched to "${intent.label}". Copied "${chatCmd}" to clipboard — paste in your workflow chat to sync the session.`,
             'OK'
           );
         } catch (error) {
@@ -436,13 +436,12 @@ async function checkSetupAndResume(
 
   const action = await vscode.window.showInformationMessage(
     `AIDLC workflow in progress: ${phaseName} > ${currentStage?.name ?? state.currentStageId} (${state.stagesCompleted}/${state.stagesTotal}).`,
-    'Copy Continue Command',
+    'Continue',
     'Later'
   );
 
-  if (action === 'Copy Continue Command') {
-    const continueCmd = `/aidlc please continue the workflow for the "${state.intent.label}" intent${currentStage ? ` from stage ${currentStage.id} (${currentStage.name})` : ''}`;
-    await vscode.env.clipboard.writeText(continueCmd);
-    vscode.window.showInformationMessage('Copied to clipboard. Paste in Kiro chat to continue.');
+  if (action === 'Continue') {
+    // Same path as the sidebar: installed CLI or editor chat.
+    await vscode.commands.executeCommand('amadeus-aidlc.copyAndContinue');
   }
 }
